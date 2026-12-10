@@ -4,7 +4,7 @@
 
 Built for [Codegeist 2026](https://codegeist2026.devpost.com/) — Category: **Apps for Software Teams**.
 
-- **Live demo (production):** https://one-atlas-frzs.atlassian.net/jira/apps/652f73a4-2294-43e1-b8dc-f926988237f5/ae5a0242-e55b-47f7-b570-5cf5740b17fb
+- **Live demo (production):** https://one-atlas-frzs.atlassian.net/jira/software/projects/MOBL/apps/652f73a4-2294-43e1-b8dc-f926988237f5/ae5a0242-e55b-47f7-b570-5cf5740b17fb
 - **App ID:** `ari:cloud:ecosystem::app/652f73a4-2294-43e1-b8dc-f926988237f5`
 - **License:** MIT
 
