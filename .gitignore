@@ -1,0 +1,15 @@
+node_modules/
+.idea/
+
+/.forge/
+
+# Local secrets / credentials — never commit
+.env
+.env.*
+*.pem
+*credentials*
+*secret*
+
+# Local-only working files (not part of the public repo)
+AGENTS.md
+TEST-RESULTS.md

@@ -1,0 +1,121 @@
+modules:
+  jira:projectPage:
+    - key: sprintscope-project-page
+      resource: main/entry
+      resolver:
+        function: resolver
+      render: native
+      title: SprintScope
+  jira:issuePanel:
+    - key: sprintscope-issue-panel
+      resource: main/entry-2
+      resolver:
+        function: resolver
+      render: native
+      title: SprintScope
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: sprintscope-agent
+      name: SprintScope
+      description: Ask about your sprint's health, scope changes and risks
+      prompt: resource:agent-prompt;agent-prompt.txt
+      conversationStarters:
+        - How healthy is the current sprint?
+        - What scope was added after sprint start?
+      actions:
+        - get-sprint-health
+        - list-scope-changes
+        - explain-risk
+      skills:
+        - sprintscope-sprint-health
+  rovo:mcp:
+    - key: sprintscope-mcp
+      name: SprintScope MCP
+      tools:
+        - get-sprint-health
+        - list-scope-changes
+        - explain-risk
+  rovo:skill:
+    - key: sprintscope-sprint-health
+      source:
+        dir: skills/sprintscope-sprint-health
+      dependencies:
+        tools:
+          - get-sprint-health
+          - list-scope-changes
+          - explain-risk
+  action:
+    - key: get-sprint-health
+      name: Get sprint health
+      function: getSprintHealth
+      actionVerb: GET
+      description: Returns the current sprint's health score (0-100), band and the full deduction breakdown with the exact issue keys behind each deduction. Use it when the user asks how healthy the sprint is.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key (for example MOBL). Omit to use the project with the active sprint.
+    - key: list-scope-changes
+      name: List scope changes
+      function: listScopeChanges
+      actionVerb: GET
+      description: Lists the issues added to the current sprint after it started, each with key, summary, assignee and story points. Use it when the user asks what scope was added mid-sprint.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key (for example MOBL). Omit to use the project with the active sprint.
+    - key: explain-risk
+      name: Explain sprint risk
+      function: explainRisk
+      actionVerb: GET
+      description: Returns the sprint's top risks — deductions sorted by size, each with the affected issue keys. Use it when the user asks what the biggest risks are or why the score is low.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key (for example MOBL). Omit to use the project with the active sprint.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: getSprintHealth
+      handler: index.getSprintHealth
+    - key: listScopeChanges
+      handler: index.listScopeChanges
+    - key: explainRisk
+      handler: index.explainRisk
+resources:
+  - key: main
+    path: src/frontend
+    entry:
+      entry: index.jsx
+      entry-2: issue-panel.jsx
+  - key: agent-prompt
+    path: src/prompts
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/652f73a4-2294-43e1-b8dc-f926988237f5
+  rovo:
+    tag: sprint
+    description: Live sprint health score, scope changes and top risks for Jira Scrum teams.
+    keywords:
+      - sprint-health
+      - scope-creep
+      - risks
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:project:jira
+    - read:board-scope:jira-software
+    - write:board-scope:jira-software
+    - read:sprint:jira-software
+    - write:sprint:jira-software
+    - delete:sprint:jira-software
+    - storage:app
